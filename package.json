@@ -1,0 +1,47 @@
+{
+  "name": "DynamicIsland",
+  "version": "1.2.0",
+  "description": "A Dynamic Island for Windows: music, notifications, downloads, clipboard and quick toggles at the top of your screen.",
+  "author": "MuhammedSunay",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:helper": "powershell -NoProfile -ExecutionPolicy Bypass -File helper/build.ps1",
+    "build:store": "npm run build:helper && electron-builder --win appx"
+  },
+  "build": {
+    "appId": "com.muhammedsunay.dynamicisland",
+    "productName": "DynamicIsland",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/**/*",
+      "helper/IslandHelper.exe"
+    ],
+    "asarUnpack": [
+      "helper/IslandHelper.exe"
+    ],
+    "win": {
+      "target": "appx",
+      "icon": "build/icon.png"
+    },
+    "appx": {
+      "displayName": "DynamicIsland",
+      "identityName": "7645MuhammedSunay.DynamicIslandforWindows",
+      "publisher": "CN=B45BDBEF-33F1-469F-8862-8CFC3EF51A16",
+      "publisherDisplayName": "MuhammedSunay",
+      "applicationId": "App",
+      "backgroundColor": "#0F0F14",
+      "languages": ["tr-TR", "en-US"],
+      "customManifestPath": "appxmanifest.xml",
+      "addAutoLaunchExtension": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.15.3"
+  }
+}
