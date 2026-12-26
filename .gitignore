@@ -1,0 +1,8 @@
+node_modules/
+dist/
+helper/IslandHelper.exe
+*.log
+*.zip
+*.pfx
+.env
+Thumbs.db
